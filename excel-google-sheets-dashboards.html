@@ -563,6 +563,67 @@ html.lock .wa{display:none}
   .contact-links a.contact-mail{padding:0 10px}
   .wa{width:56px;height:56px}
 }
+
+/* ===== 5-service layout ===== */
+.svc-grid{grid-template-columns:repeat(6,1fr)}
+.svc-grid>.svc{grid-column:span 2}
+.svc-grid>.svc:nth-child(4){grid-column:2 / span 2}
+.svc-grid>.svc:nth-child(5){grid-column:4 / span 2}
+.prob-grid.two{grid-template-columns:repeat(2,1fr)}
+.prob-grid.three{grid-template-columns:repeat(3,1fr)}
+.o-grid{grid-template-columns:repeat(2,1fr)}
+.skills{grid-template-columns:repeat(2,1fr)}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.flow li{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:16px}
+.flow b{display:block;font-family:var(--serif);font-size:1.05rem;margin-bottom:6px;color:var(--terra-d)}
+.flow span{font-size:.92rem;color:var(--muted)}
+@media (max-width:1060px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .svc-grid>.svc,.svc-grid>.svc:nth-child(4),.svc-grid>.svc:nth-child(5){grid-column:auto}
+  .svc-grid>.svc:last-child{grid-column:1 / -1;width:calc(50% - 9px);justify-self:center}
+  .prob-grid.three{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){.o-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .svc-grid{grid-template-columns:1fr}
+  .svc-grid>.svc:last-child{grid-column:auto;width:auto}
+  .prob-grid.two{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+}
+
+/* ===== v4 polish ===== */
+/* showcase image card in heroes */
+.hero .hero-grid,.svc-hero .hero-grid{align-items:center}
+.showcase{position:relative;width:100%;aspect-ratio:4/3;border-radius:28px;padding:10px;background:linear-gradient(160deg,#FFF8EE,#F3EAE0 70%,var(--sand));border:1px solid var(--line);box-shadow:0 1px 2px rgba(90,50,25,.06),0 24px 48px -20px rgba(120,60,30,.28);overflow:hidden}
+.showcase img{display:block;width:100%;height:100%;object-fit:cover;border-radius:19px;border:1px solid rgba(232,214,191,.9)}
+/* equal-height cards, aligned bottoms */
+.svc,.prob,.sk,.o-card{height:100%}
+.svc{display:flex;flex-direction:column}
+.svc .btn{margin-top:auto}
+.svc ul{flex:1}
+.prob{display:flex;flex-direction:column}
+.prob .chips{margin-top:auto!important;padding-top:14px}
+.sk{display:flex;flex-direction:column}
+.o-card{display:flex;align-items:center}
+.o-grid{align-items:stretch}
+/* what you get / tools used: equal height */
+.get-grid{align-items:stretch}
+.get-grid .panel{display:flex;flex-direction:column;height:100%}
+.get-grid .panel.sand .note{margin-top:auto;padding-top:18px}
+/* case studies: visuals centred beside copy */
+.case{align-items:center}
+.case-vis{position:static}
+/* FAQ inline links */
+.faq details p a{color:var(--terra-d);font-weight:600;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:3px}
+@media (max-width:900px){
+  .showcase{max-width:640px;margin:12px auto 0}
+}
+@media (max-width:640px){
+  .showcase{padding:7px;border-radius:22px}
+  .showcase img{border-radius:15px}
+}
 @media (prefers-reduced-motion:reduce){.wa{transition:none}}
 
 </style>
@@ -631,50 +692,8 @@ html.lock .wa{display:none}
           <a class="btn btn-ghost" href="#work">See my work</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="arch"><div class="big-mono"><svg class="ico"><use href="#i-sheet"/></svg></div></div>
-        <div class="float f1 f-tools"><small>Built with</small><b>Formulas &middot; Pivots</b></div>
-        <div class="float f3"><div class="row"><span class="tick"><svg class="ico"><use href="#i-check"/></svg></span><div><b style="font-size:.95rem;font-family:var(--sans)">Reply within 24 hours</b><small>Free quote, no obligation</small></div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROBLEMS -->
-<section class="sec tight" style="padding-top:20px">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="eyebrow">Problems it solves</span>
-      <h2>Where this helps your business</h2>
-    </div>
-    <div class="prob-grid">
-      <div class="prob rv"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-sheet"/></svg></div><h3>Messy, inconsistent spreadsheets</h3><p>Records live in different files and formats, so it's hard to know which version is right.</p></div>
-      <div class="prob rv"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></div><h3>Stock or attendance tracked by hand</h3><p>Manual tracking makes it slow to see what's available, who's absent or what needs attention.</p></div>
-      <div class="prob rv"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-form"/></svg></div><h3>Errors from manual data entry</h3><p>Without validation and structure, small typing mistakes quietly spread through your reports.</p></div>
-      <div class="prob rv"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-report"/></svg></div><h3>Reports that take hours</h3><p>Monthly summaries get put together by hand when they could update on their own.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- WHAT YOU GET + TOOLS -->
-<section class="sec tight" style="padding-top:20px">
-  <div class="wrap">
-    <div class="get-grid">
-      <div class="panel rv">
-        <h3>What you get</h3>
-        <ul class="checks">
-          <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>A tracker in Google Sheets or Excel, whichever suits your team</span></li>
-          <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Structured data entry with validation and conditional formatting</span></li>
-          <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Formulas that calculate stock, attendance, totals and summaries automatically</span></li>
-          <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Alerts that highlight low stock, absences or items that need attention</span></li>
-          <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Summary views, pivot tables and reports for management</span></li>
-          <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Documentation and a walkthrough or training session for your team</span></li>
-        </ul>
-      </div>
-      <div class="panel sand rv">
-        <h3>Tools used</h3>
-        <div class="chips"><span class="chip t">Google Sheets</span><span class="chip t">Excel</span><span class="chip t">Formulas</span><span class="chip t">Pivot tables</span><span class="chip t">Data validation</span><span class="chip t">Conditional formatting</span><span class="chip t">Power BI</span></div>
-        <p class="note">Don't see your tool? Tell me what you already use and I'll suggest the simplest option.</p>
+      <div class="showcase rv">
+        <img src="images/hero-sheets.webp" alt="Illustration of a structured spreadsheet tracker with summary tiles, mini bar charts and colour-coded status pills" width="960" height="720" decoding="async">
       </div>
     </div>
   </div>
@@ -825,6 +844,46 @@ html.lock .wa{display:none}
   </div>
 </section>
 
+<!-- WHAT YOU GET + TOOLS -->
+<section class="sec tight" id="deliverables" style="padding-top:20px">
+  <div class="wrap">
+    <div class="get-grid">
+      <div class="panel rv">
+        <h3>What you get</h3>
+        <ul class="checks">
+          <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>A tracker in Google Sheets or Excel, whichever suits your team</span></li>
+          <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Structured data entry with validation and conditional formatting</span></li>
+          <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Formulas that calculate stock, attendance, totals and summaries automatically</span></li>
+          <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Alerts that highlight low stock, absences or items that need attention</span></li>
+          <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Summary views, pivot tables and reports for management</span></li>
+          <li><span class="tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Documentation and a walkthrough or training session for your team</span></li>
+        </ul>
+      </div>
+      <div class="panel sand rv">
+        <h3>Tools used</h3>
+        <div class="chips"><span class="chip t">Google Sheets</span><span class="chip t">Excel</span><span class="chip t">Formulas</span><span class="chip t">Pivot tables</span><span class="chip t">Data validation</span><span class="chip t">Conditional formatting</span><span class="chip t">Power BI</span></div>
+        <p class="note">Don't see your tool? Tell me what you already use and I'll suggest the simplest option.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section class="sec tight" id="problems" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Problems it solves</span>
+      <h2>Where this helps your business</h2>
+    </div>
+    <div class="prob-grid">
+      <div class="prob rv"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-sheet"/></svg></div><h3>Messy, inconsistent spreadsheets</h3><p>Records live in different files and formats, so it's hard to know which version is right.</p></div>
+      <div class="prob rv"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></div><h3>Stock or attendance tracked by hand</h3><p>Manual tracking makes it slow to see what's available, who's absent or what needs attention.</p></div>
+      <div class="prob rv"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-form"/></svg></div><h3>Errors from manual data entry</h3><p>Without validation and structure, small typing mistakes quietly spread through your reports.</p></div>
+      <div class="prob rv"><div class="ic"><svg class="ico" aria-hidden="true"><use href="#i-report"/></svg></div><h3>Reports that take hours</h3><p>Monthly summaries get put together by hand when they could update on their own.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="contact svc-cta" id="contact">
   <div class="wrap">
@@ -846,9 +905,10 @@ html.lock .wa{display:none}
   <div class="wrap">
     <h2>Other services</h2>
     <div class="o-grid">
-      <a class="o-card" href="power-bi-dashboards.html"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-dash"/></svg></span><span><b>Power BI Dashboards &amp; Reporting</b><small>Get more details &rarr;</small></span></a>
-      <a class="o-card" href="google-apps-script-automation.html"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span><span><b>Google Apps Script Automation</b><small>Get more details &rarr;</small></span></a>
-      <a class="o-card" href="web-apps-crm.html"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></span><span><b>Custom Web Apps &amp; CRM (MERN)</b><small>Get more details &rarr;</small></span></a>
+      <a class="o-card" href="workflow-reporting-automation.html"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg></span><span><b>Workflow &amp; Reporting Automation</b><small>Get more details &rarr;</small></span></a>
+      <a class="o-card" href="power-bi-dashboards.html"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-dash"/></svg></span><span><b>Power BI &amp; ERP Dashboards</b><small>Get more details &rarr;</small></span></a>
+      <a class="o-card" href="data-cleanup-migration.html"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></span><span><b>Data Cleanup, Migration &amp; Consolidation</b><small>Get more details &rarr;</small></span></a>
+      <a class="o-card" href="web-apps-crm.html"><span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg></span><span><b>CRM Reporting &amp; Custom Web Apps</b><small>Get more details &rarr;</small></span></a>
     </div>
   </div>
 </section>
@@ -896,10 +956,11 @@ html.lock .wa{display:none}
           <label for="qf-service">Service needed</label>
           <div class="select-wrap">
             <select id="qf-service" name="service">
-              <option>Power BI Dashboards &amp; Reporting</option>
+              <option>Workflow &amp; Reporting Automation</option>
+              <option>Power BI &amp; ERP Dashboards</option>
               <option>Excel &amp; Google Sheets Dashboards &amp; Trackers</option>
-              <option>Google Apps Script Automation</option>
-              <option>Custom Web Apps &amp; CRM</option>
+              <option>Data Cleanup, Migration &amp; Consolidation</option>
+              <option>CRM Reporting &amp; Custom Web Apps</option>
               <option selected>Not sure yet / Other</option>
             </select>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
